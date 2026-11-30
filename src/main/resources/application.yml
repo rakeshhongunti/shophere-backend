@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: shophere
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shophere}
+    username: ${DB_USERNAME:shophere_app}
+    password: ${DB_PASSWORD:nimda123}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
